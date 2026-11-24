@@ -57,13 +57,16 @@ img.src = getAnimatedDataUrl();    // load animation only (fine in <img>)
 <img src="https://unpkg.com/@hanzo/logo/svg/hanzo-mark-animated.svg" width="64" alt="" />
 ```
 
-## Six desktop app Dock icons
+## Seven desktop app Dock icons
 
-The canonical seven-path H from MARK_BLOCKS and MARK_SHADE is reused exactly.
-Hanzo App is the unbadged H. The other five have centered foreground artwork
-and a complete borderless H in the lower-right corner.
-
-Names: app, bot, command (controller/launcher), dev, ide, team.
+All seven canonical desktop & web app icons share the Uniform Obsidian Glass Squircle 1024×1024 shell with centered foreground glyphs:
+- `app`: 3D folded origami H
+- `bot`: pill visor `( o o )`
+- `command`: controller/launcher
+- `dev`: `>_` terminal prompt
+- `ide`: `<>` code brackets
+- `studio`: single centered 4-point star `✦`
+- `team`: dual overlapping chat bubbles
 
 Import getHanzoAppIconSVG or getHanzoAppIconDataUrl from @hanzo/logo/apps.
 Use the HanzoAppIcon React component from @hanzo/logo/react.
