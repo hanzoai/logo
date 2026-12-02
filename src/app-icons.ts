@@ -45,15 +45,15 @@ function renderDockSvg(identity: string, graphic: string): string {
   return out;
 }
 
-/** Production app icons. The Team default remains untouched while concepts are reviewed. */
+/** Production app icons — pure centered glyph on obsidian squircle (no bottom-right H). */
 export function getHanzoAppIconSVG(app: HanzoAppId): string {
-  const graphic = app === 'app' ? mark(230, 226, 9.0) : GLYPHS[app] + mark(745, 760, 2.31, app !== 'team');
+  const graphic = app === 'app' ? mark(230, 226, 9.0) : GLYPHS[app];
   return renderDockSvg(app, graphic);
 }
 
-/** Standalone experimental Team variants, sharing the tile and canonical seven-path H. */
+/** Standalone experimental Team variants, sharing the tile (no bottom-right H). */
 export function getHanzoTeamOptionSVG(option: HanzoTeamOption): string {
-  return renderDockSvg('team-' + option, TEAM_OPTION_GLYPHS[option] + mark(745, 760, 2.31, option !== 'origami-hash' && option !== 'zen-italic-hash'));
+  return renderDockSvg('team-' + option, TEAM_OPTION_GLYPHS[option]);
 }
 
 export function getHanzoAppIconDataUrl(app: HanzoAppId): string {

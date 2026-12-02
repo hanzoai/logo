@@ -378,18 +378,40 @@ async function buildAll(): Promise<void> {
 
     // === APP DOCK ICONS ===
     fs.mkdirSync('dist/apps', { recursive: true });
+    fs.mkdirSync('svg/apps', { recursive: true });
     for (const app of HANZO_APP_IDS) {
       const svg = getHanzoAppIconSVG(app);
+      fs.writeFileSync('svg/apps/hanzo-' + app + '.svg', svg);
       fs.writeFileSync('dist/apps/hanzo-' + app + '.svg', svg);
-      for (const size of [64,128,256,512,1024]) {
+      for (const size of [16, 24, 32, 48, 64, 128, 256, 512, 1024]) {
         await generateIcon(svg, 'dist/apps/hanzo-' + app + '-' + size + '.png', size);
       }
+      await writeIco(
+        [256, 128, 64, 48, 32, 24, 16].map((s) => 'dist/apps/hanzo-' + app + '-' + s + '.png'),
+        'dist/apps/hanzo-' + app + '.ico',
+      );
+      // Pack macOS .icns (ic11=32, ic12=64, ic07=128, ic08=256, ic09=512, ic10=1024)
+      const icnsChunks: Buffer[] = [];
+      for (const [type, sz] of [['ic11', 32], ['ic12', 64], ['ic07', 128], ['ic08', 256], ['ic09', 512], ['ic10', 1024]] as const) {
+        const data = fs.readFileSync('dist/apps/hanzo-' + app + '-' + sz + '.png');
+        const h = Buffer.alloc(8);
+        h.write(type, 0, 4, 'ascii');
+        h.writeUInt32BE(8 + data.length, 4);
+        icnsChunks.push(h, data);
+      }
+      const icnsBody = Buffer.concat(icnsChunks);
+      const icnsHdr = Buffer.alloc(8);
+      icnsHdr.write('icns', 0, 4, 'ascii');
+      icnsHdr.writeUInt32BE(8 + icnsBody.length, 4);
+      fs.writeFileSync('dist/apps/hanzo-' + app + '.icns', Buffer.concat([icnsHdr, icnsBody]));
     }
 
     // === TEAM OPTIONS (previews, NOT a change to the production Team icon) ===
     fs.mkdirSync('dist/apps/candidates', { recursive: true });
+    fs.mkdirSync('svg/apps/candidates', { recursive: true });
     for (const option of HANZO_TEAM_OPTIONS) {
       const svg = getHanzoTeamOptionSVG(option);
+      fs.writeFileSync('svg/apps/candidates/hanzo-team-' + option + '.svg', svg);
       fs.writeFileSync('dist/apps/candidates/hanzo-team-' + option + '.svg', svg);
       for (const size of [32, 64, 128, 256, 512, 1024]) {
         await generateIcon(svg, 'dist/apps/candidates/hanzo-team-' + option + '-' + size + '.png', size);
